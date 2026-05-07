@@ -1,5 +1,6 @@
 package com.techlab.articulos.utils;
 
+import java.util.List;
 import java.util.Scanner;
 
 public final class ConsolaUtils {
@@ -72,5 +73,16 @@ public final class ConsolaUtils {
             respuesta = sc.nextLine().trim().toLowerCase();
         }
         return respuesta.equals("s");
+    }
+
+    public static String leerOpcionDeConjunto(String mensaje, List<String> opcionesValidas, Scanner sc) {
+        System.out.print(mensaje);
+        String respuesta = sc.nextLine().trim().toLowerCase();
+        while (!opcionesValidas.contains(respuesta)) {
+            System.out.println("Entrada no válida. Por favor, ingrese una de las siguientes opciones: " + String.join("/", opcionesValidas));
+            System.out.print(mensaje);
+            respuesta = sc.nextLine().trim().toLowerCase();
+        }
+        return respuesta;
     }
 }

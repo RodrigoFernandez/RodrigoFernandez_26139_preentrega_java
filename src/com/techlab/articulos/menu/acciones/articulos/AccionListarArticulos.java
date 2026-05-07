@@ -19,7 +19,7 @@ public class AccionListarArticulos extends AbstractAccion {
         } else {
             System.out.printf("%-10s %-20s %-10s %-10s %-10s%n", "Código:", "Nombre", "Precio:", "Categoría:", "Tipo:");
             this.menu.getRepositorioArticulos().listar().forEach(articulo -> {
-                System.out.printf("%-10d %-20s %-10.2f %-10d %-10s%n", articulo.getCodigo(), articulo.getNombre(), articulo.getPrecio(), articulo.getCategoria().getCodigo(), articulo.getTipoArticulo());
+                System.out.printf("%-10d %-20s %-10.2f %-10s %-10s%n", articulo.getCodigo(), articulo.getNombre(), articulo.getPrecio(), articulo.getCategoria().getCodigo() + " " + articulo.getCategoria().getNombre(), articulo.getTipoArticulo());
             });
         }
 

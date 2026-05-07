@@ -1,5 +1,6 @@
 package com.techlab.articulos.menu.acciones.articulos;
 
+import com.techlab.articulos.enums.TipoArticulo;
 import com.techlab.articulos.menu.Menu;
 import com.techlab.articulos.menu.acciones.AbstractAccion;
 import com.techlab.articulos.model.Articulo;
@@ -112,18 +113,19 @@ public class AccionIngresarArticulo extends AbstractAccion {
         return diasVencimiento;
     }
     
-    private Boolean ingresarArticulo() {
+    private Integer ingresarArticulo() {
         Articulo articulo;
 
-        Boolean esElectronico = ConsolaUtils.leerSiNo("Es artículo electrónico ", this.menu.getScanner());
-        System.out.println("Ingresando artículo " + (esElectronico ? "electrónico" : "alimenticio") + ".");
+        String mensajeIngresoTipoArticulo = String.format("Tipo de artículo: %s/%s: ", TipoArticulo.ALIMENTICIO.getDescripcionInicial(), TipoArticulo.ELECTRONICO.getDescripcionInicial());
+        String inicialTipoArchivo = ConsolaUtils.leerOpcionDeConjunto(mensajeIngresoTipoArticulo, TipoArticulo.getIniciales(), this.menu.getScanner());
+        TipoArticulo tipoArticulo = TipoArticulo.getTipoPorInicial(inicialTipoArchivo);
         
         String nombre = this.leerTexto("Nombre: ");
         Double precio = this.leerPrecio("Precio: ");
         Categoria categoria = this.leerCategoria("Categoría (ingrese código): ");
 
         
-        if(esElectronico){
+        if(tipoArticulo == TipoArticulo.ELECTRONICO){
             Integer garantiaMeses = this.leerGarantia("Garantía (meses): ");
             articulo = new ArticuloElectronico(Secuencias.generarCodigoArticulo(), nombre, precio, categoria, garantiaMeses);
         } else {
@@ -133,7 +135,7 @@ public class AccionIngresarArticulo extends AbstractAccion {
 
         this.getMenu().getRepositorioArticulos().agregar(articulo);
 
-        return Boolean.TRUE;
+        return articulo.getCodigo();
     }
 
     @Override
@@ -146,9 +148,9 @@ public class AccionIngresarArticulo extends AbstractAccion {
             System.out.println("No hay categorías disponibles. Por favor, ingrese una categoría antes de agregar un artículo.");
             this.esperarEnterParaContinuar();
         } else {
-            Boolean ingresoExitoso = this.ingresarArticulo();
+            Integer codigoNuevoArticulo = this.ingresarArticulo();
 
-            System.out.println(ingresoExitoso ? "Artículo ingresado exitosamente." : "No se pudo ingresar el artículo. Por favor, intente nuevamente.");
+            System.out.println(codigoNuevoArticulo > 0 ? "Artículo ingresado exitosamente. Código de artículo: " + codigoNuevoArticulo : "No se pudo ingresar el artículo. Por favor, intente nuevamente.");
             this.esperarEnterParaContinuar();
         }
     }

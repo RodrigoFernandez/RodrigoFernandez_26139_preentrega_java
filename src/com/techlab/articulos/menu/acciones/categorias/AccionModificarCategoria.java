@@ -63,12 +63,12 @@ public class AccionModificarCategoria extends AbstractAccion {
         Categoria categoria = this.menu.getRepositorioCategorias().buscarPorCodigo(codigo);
         
         if (categoria != null) {
-            System.out.println("\nCategoría encontrada:");            
+            System.out.println("\nCategoría encontrada:");
             System.out.printf("Código: %d%n", categoria.getCodigo());
             String nombre = this.leerNombre("Nombre (" + categoria.getNombre() + "): ");
             String descripcion = this.leerTexto("Descripción (" + categoria.getDescripcion() + "): ");
             
-            //Revisar esto
+            //TODO Revisar esto
             this.menu.getRepositorioCategorias().eliminar(categoria.getCodigo());
             
             if(!nombre.isEmpty()) {

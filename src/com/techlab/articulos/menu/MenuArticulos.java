@@ -17,8 +17,8 @@ public class MenuArticulos extends Menu {
         this.opciones.add(new OpcionMenu(1, "Ingresar artículo", new AccionIngresarArticulo(this)));
         this.opciones.add(new OpcionMenu(2, "Listar artículos", new AccionListarArticulos(this)));
         this.opciones.add(new OpcionMenu(3, "Consultar un artículo por código", new AccionConsultarArticulo(this)));
-        this.opciones.add(new OpcionMenu(4, "Modificar un artículo", new AccionModificarArticulo()));
-        this.opciones.add(new OpcionMenu(5, "Eliminar un artículo", new AccionEliminarArticulo()));
+        this.opciones.add(new OpcionMenu(4, "Modificar un artículo", new AccionModificarArticulo(this)));
+        this.opciones.add(new OpcionMenu(5, "Eliminar un artículo", new AccionEliminarArticulo(this)));
     }
 
     @Override
