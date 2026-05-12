@@ -68,9 +68,6 @@ public class AccionModificarCategoria extends AbstractAccion {
             String nombre = this.leerNombre("Nombre (" + categoria.getNombre() + "): ");
             String descripcion = this.leerTexto("Descripción (" + categoria.getDescripcion() + "): ");
             
-            //TODO Revisar esto
-            this.menu.getRepositorioCategorias().eliminar(categoria.getCodigo());
-            
             if(!nombre.isEmpty()) {
                 categoria.setNombre(nombre);
             }
@@ -78,8 +75,6 @@ public class AccionModificarCategoria extends AbstractAccion {
             if(!descripcion.isEmpty()) {
                 categoria.setDescripcion(descripcion);
             }
-            
-            this.menu.getRepositorioCategorias().agregar(categoria);
 
             System.out.println("\nCategoría modificada con éxito.");
         } else {

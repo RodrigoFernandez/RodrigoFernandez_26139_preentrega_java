@@ -135,11 +135,6 @@ public class AccionModificarArticulo extends AbstractAccion {
                 Integer garantiaMeses = this.leerGarantia("Garantía (meses) (" + articulo.getDetalleEspecifico() + "): ");
                 ((ArticuloElectronico) articulo).setGarantiaMeses(garantiaMeses);
             }
-
-            //TODO Revisar esto
-            this.menu.getRepositorioArticulos().eliminar(articulo.getCodigo());
-
-            this.menu.getRepositorioArticulos().agregar(articulo);
             
             System.out.println("Artículo modificado exitosamente.");
         } else {
